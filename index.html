@@ -21,7 +21,8 @@
   <nav class="nav" aria-label="Sections">
     <a class="nav-brand" href="#top">DH</a>
     <div class="nav-links">
-      <a href="#projects">PROJECTS</a>
+      <a href="#projects">PRODUCT</a>
+      <a href="#creative">CREATIVE</a>
       <a href="travel.html">TRAVEL</a>
       <a href="#connect">CONNECT</a>
     </div>
@@ -37,19 +38,28 @@
         <h1 id="hero-name"></h1>
         <p class="hero-line1" id="hero-line1"></p>
         <p class="hero-line2" id="hero-line2"></p>
-        <div class="hero-now" id="hero-now"></div>
         <div class="meta-strip mono" id="hero-meta"></div>
       </div>
+    </section>
+
+    <!-- ================= HOW I WORK: steps live in content.js → process ================= -->
+    <section class="sec process-sec" id="how">
+      <header class="sec-head">
+        <p class="marker mono">// HOW I WORK</p>
+      </header>
+      <ol class="process" id="process"></ol>
     </section>
 
     <!-- ================= 00 RECENTLY: newest wins first.
          Items live in content.js → recent. ================= -->
     <section class="sec" id="recent">
-      <header class="sec-head">
-        <p class="marker mono">// 00 · RECENTLY</p>
-        <h2>Most recently</h2>
-      </header>
-      <ul class="recent-list" id="recent-list"></ul>
+      <div class="now-recent">
+        <div class="hero-now" id="hero-now"></div>
+        <div>
+          <p class="marker mono">// RECENTLY</p>
+          <ul class="recent-list" id="recent-list"></ul>
+        </div>
+      </div>
     </section>
 
     <!-- ================= 01 BRANDS: the hub. Cards are summaries;
@@ -57,10 +67,21 @@
          (The Candy Guy origin story now lives on the Han Vending page.) ================= -->
     <section class="sec" id="projects">
       <header class="sec-head">
-        <p class="marker mono">// 01 · BRANDS &amp; PROJECTS</p>
-        <h2>What I've been up to</h2>
+        <p class="marker mono">// 01 · PRODUCT WORK</p>
+        <h2 id="lane-product-title"></h2>
+        <p class="body-copy narrow lane-sub" id="lane-product-sub"></p>
       </header>
-      <div class="card-grid" id="brand-grid"></div>
+      <div class="card-grid" id="product-grid"></div>
+    </section>
+
+    <section class="sec" id="creative">
+      <header class="sec-head">
+        <p class="marker mono">// 02 · CREATIVE WORK</p>
+        <h2 id="lane-creative-title"></h2>
+        <p class="body-copy narrow lane-sub" id="lane-creative-sub"></p>
+      </header>
+      <div class="card-grid" id="creative-grid"></div>
+      <p class="mono lane-collab" id="lane-collab"></p>
     </section>
 
     <!-- ================= 02 CARS · BACKBURNERED =================
@@ -88,7 +109,7 @@
     <!-- ================= 02 INTERESTS ================= -->
     <section class="sec" id="interests">
       <header class="sec-head">
-        <p class="marker mono">// 02 · INTERESTS</p>
+        <p class="marker mono">// 03 · INTERESTS</p>
       </header>
 
       <div class="int-cols two">
@@ -122,7 +143,7 @@
     <!-- ================= 03 CONNECT ================= -->
     <section class="sec" id="connect">
       <header class="sec-head">
-        <p class="marker mono">// 03 · CONNECT</p>
+        <p class="marker mono">// 04 · CONNECT</p>
         <h2 id="connect-line"></h2>
       </header>
       <p class="body-copy narrow connect-sub" id="connect-sub"></p>

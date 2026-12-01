@@ -104,23 +104,150 @@
   }
 
   /* ---------- metrics strip ---------- */
-  if (article.metrics) {
+  function metricStrip() {
     var ms = el("div", "metric-strip mono");
     article.metrics.forEach(function (t) { ms.appendChild(el("span", null, t)); });
     document.getElementById("a-body").appendChild(ms);
   }
+  // case studies show metrics after the at-a-glance grid instead
+  if (article.metrics && !article.glance) metricStrip();
 
   /* ---------- body ---------- */
   // Paragraphs that start with "// " render as mono section kickers —
   // same motif as the site markers. Everything else is a normal paragraph.
   var body = document.getElementById("a-body");
-  article.body.forEach(function (p) {
+  article.body.forEach(function (p, i) {
     if (typeof p === "string" && p.slice(0, 3) === "// ") {
       body.appendChild(el("p", "marker mono article-kicker", p));
       return;
     }
-    body.appendChild(el("p", null, p));
+    body.appendChild(el("p", (i === 0 && article.sections) ? "cs-lead" : null, p));
   });
+
+  /* ---------- case study: at-a-glance grid ---------- */
+  if (article.glance) {
+    var gl = el("dl", "glance");
+    article.glance.forEach(function (row) {
+      var d = el("div");
+      d.appendChild(el("dt", "mono", row[0]));
+      d.appendChild(el("dd", null, row[1]));
+      gl.appendChild(d);
+    });
+    body.appendChild(gl);
+    if (article.metrics) metricStrip();
+  }
+
+  /* ---------- case study: numbered sections ---------- */
+  (article.sections || []).forEach(function (sec, i) {
+    var s = el("section", "cs-section");
+    s.appendChild(el("p", "marker mono", "// " + String(i + 1).padStart(2, "0") + " · " + sec.label));
+    s.appendChild(el("h2", null, sec.title));
+    (sec.body || []).forEach(function (p) { s.appendChild(el("p", null, p)); });
+    if (sec.bullets) {
+      var ul = el("ul", "cs-bullets");
+      sec.bullets.forEach(function (bl) {
+        var li = el("li");
+        li.appendChild(el("strong", null, bl[0]));
+        li.appendChild(document.createTextNode(" " + bl[1]));
+        ul.appendChild(li);
+      });
+      s.appendChild(ul);
+    }
+    if (sec.demo && article.demo) s.appendChild(cardSort(article.demo));
+    body.appendChild(s);
+  });
+
+  /* ---------- playable mini card sort ---------- */
+  function cardSort(d) {
+    var wrap = el("div", "cs-demo");
+    var head = el("div", "cs-demo-head mono");
+    var count = el("span", null, "");
+    head.appendChild(el("span", null, d.label));
+    head.appendChild(count);
+    wrap.appendChild(head);
+    var stage = el("div", "cs-stage");
+    wrap.appendChild(stage);
+    var ctr = el("div", "cs-controls mono");
+    var no = el("button", "cs-btn", "← NOT ME");
+    var yes = el("button", "cs-btn cs-yes", "THAT'S ME →");
+    no.type = yes.type = "button";
+    ctr.appendChild(no); ctr.appendChild(yes);
+    wrap.appendChild(ctr);
+    wrap.appendChild(el("p", "cs-hint mono", "Drag the card, tap the buttons, or use ← → keys."));
+
+    var i = 0, picked = [], busy = false, t0 = null, card = null;
+
+    function render() {
+      stage.replaceChildren();
+      stage.style.height = "";
+      count.textContent = Math.min(i + 1, d.cards.length) + " / " + d.cards.length;
+      if (i >= d.cards.length) return finish();
+      // the next card peeks out underneath
+      if (d.cards[i + 1]) stage.appendChild(makeCard(d.cards[i + 1], true));
+      card = makeCard(d.cards[i], false);
+      stage.appendChild(card);
+      drag(card);
+    }
+    function makeCard(c, under) {
+      var n = el("div", "cs-card" + (under ? " under" : ""));
+      n.appendChild(el("p", "mono cs-type", c[0]));
+      n.appendChild(el("p", "cs-q", c[1]));
+      return n;
+    }
+    function decide(isYes) {
+      if (busy || i >= d.cards.length) return;
+      if (t0 === null) t0 = Date.now();
+      busy = true;
+      if (isYes) picked.push(d.cards[i][0]);
+      card.style.transition = "transform .28s ease, opacity .28s ease";
+      card.style.transform = "translateX(" + (isYes ? 140 : -140) + "%) rotate(" + (isYes ? 14 : -14) + "deg)";
+      card.style.opacity = "0";
+      setTimeout(function () { i++; busy = false; render(); }, 280);
+    }
+    function drag(n) {
+      var x0 = null, dx = 0;
+      n.addEventListener("pointerdown", function (e) { x0 = e.clientX; dx = 0; n.setPointerCapture(e.pointerId); n.style.transition = "none"; });
+      n.addEventListener("pointermove", function (e) {
+        if (x0 === null) return;
+        dx = e.clientX - x0;
+        n.style.transform = "translateX(" + dx + "px) rotate(" + dx / 20 + "deg)";
+        n.classList.toggle("lean-yes", dx > 40);
+        n.classList.toggle("lean-no", dx < -40);
+      });
+      function up() {
+        if (x0 === null) return;
+        x0 = null;
+        if (Math.abs(dx) > 90) decide(dx > 0);
+        else { n.style.transition = "transform .2s ease"; n.style.transform = ""; n.classList.remove("lean-yes", "lean-no"); }
+      }
+      n.addEventListener("pointerup", up);
+      n.addEventListener("pointercancel", up);
+    }
+    function finish() {
+      ctr.hidden = true;
+      count.textContent = "DONE";
+      var secs = t0 ? Math.max(1, Math.round((Date.now() - t0) / 1000)) : 0;
+      var r = el("div", "cs-result");
+      r.appendChild(el("p", "cs-big", picked.length + " activities in " + secs + " seconds."));
+      if (picked.length) r.appendChild(el("p", "mono cs-picked", picked.join(" · ")));
+      r.appendChild(el("p", null, d.outro));
+      var again = el("button", "cs-btn", "RUN IT AGAIN");
+      again.type = "button";
+      again.addEventListener("click", function () { i = 0; picked = []; t0 = null; ctr.hidden = false; render(); });
+      r.appendChild(again);
+      stage.style.height = "auto";
+      stage.appendChild(r);
+    }
+    no.addEventListener("click", function () { decide(false); });
+    yes.addEventListener("click", function () { decide(true); });
+    wrap.tabIndex = 0;
+    wrap.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); decide(true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); decide(false); }
+    });
+    render();
+    return wrap;
+  }
 
   /* ---------- optional links / actions ---------- */
   var linkRow = document.getElementById("a-link");

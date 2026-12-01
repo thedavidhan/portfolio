@@ -774,3 +774,92 @@ a.recent-link:hover .recent-text, a.recent-link:hover .recent-arrow { color: var
   * { transition: none !important; animation: none !important; }
   .rv { opacity: 1; transform: none; }
 }
+
+/* hero "now" ticker: blinking caret after the typed line */
+.now-ticker::after { content: "▌"; margin-left: 2px; animation: caret 1s steps(1) infinite; color: var(--accent); }
+@keyframes caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .now-ticker::after { animation: none; } }
+
+/* ============ CASE STUDY (project.html, articles with `sections`) ============ */
+.article-body p.cs-lead { font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.5; color: var(--ink); }
+.glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.1rem 1.5rem; margin: 2rem 0; padding: 1.25rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.glance dt { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--ink-2); margin-bottom: 0.3rem; }
+.glance dd { margin: 0; font-size: 0.95rem; }
+.cs-section { margin-top: clamp(3rem, 7vw, 4.5rem); }
+.cs-section h2 { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.5rem, 3.4vw, 2.2rem); line-height: 1.15; margin: 0 0 1.1rem; }
+.cs-bullets { list-style: none; padding: 0; margin: 1.2rem 0 0; }
+.cs-bullets li { border-left: 2px solid var(--accent); padding: 0.2rem 0 0.2rem 0.9rem; margin-bottom: 1rem; line-height: 1.55; }
+
+.cs-demo { margin: 2rem 0 0.5rem; border: 1px solid var(--line); padding: 1rem; outline: none; }
+.cs-demo:focus-visible { outline: 2px solid var(--accent); }
+.cs-demo-head { display: flex; justify-content: space-between; font-size: 0.75rem; letter-spacing: 0.08em; color: var(--ink-2); }
+.cs-stage { position: relative; height: 260px; margin: 1rem auto; max-width: 340px; }
+.cs-card { position: absolute; inset: 0; background: var(--bg); border: 1px solid var(--ink); padding: 1.4rem; display: flex; flex-direction: column; justify-content: space-between; cursor: grab; touch-action: none; user-select: none; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+.cs-card:active { cursor: grabbing; }
+.cs-card.under { transform: translateY(10px) scale(0.96); opacity: 0.5; pointer-events: none; box-shadow: none; }
+.cs-card.lean-yes { border-color: var(--accent); }
+.cs-card.lean-no { border-color: var(--ink-2); opacity: 0.85; }
+.article-body .cs-demo .cs-type { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent); margin: 0; }
+.article-body .cs-demo .cs-q { font-family: "Space Grotesk", sans-serif; font-size: 1.45rem; line-height: 1.2; margin: 0; }
+.cs-controls { display: flex; justify-content: center; gap: 0.8rem; }
+.cs-btn { font: inherit; font-size: 0.78rem; letter-spacing: 0.08em; background: none; color: var(--ink); border: 1px solid var(--line); padding: 0.6rem 1rem; cursor: pointer; }
+.cs-btn:hover { border-color: var(--accent); color: var(--accent); }
+.cs-btn.cs-yes { border-color: var(--accent); color: var(--accent); }
+.article-body .cs-demo .cs-hint { text-align: center; font-size: 0.7rem; color: var(--ink-2); margin: 0.8rem 0 0; }
+.article-body .cs-demo .cs-result { position: relative; padding: 1.5rem 0; display: flex; flex-direction: column; justify-content: center; gap: 0.6rem; text-align: center; }
+.article-body .cs-demo .cs-result p { margin: 0; }
+.article-body .cs-demo .cs-big { font-family: "Space Grotesk", sans-serif; font-size: 1.5rem; }
+.article-body .cs-demo .cs-picked { font-size: 0.72rem; color: var(--accent); line-height: 1.6; }
+.cs-result .cs-btn { align-self: center; margin-top: 0.4rem; }
+.cs-controls[hidden] { display: none; }
+.article-body .cs-section p.marker { font-size: 0.78rem; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.6rem; }
+.article-body .cs-demo .cs-hint, .article-body .cs-demo .cs-result p { max-width: none; }
+
+/* ============ HOW I WORK strip + lanes ============ */
+.process-sec { padding-top: clamp(2rem, 5vw, 3.5rem); padding-bottom: clamp(2rem, 5vw, 3.5rem); }
+.process-sec .sec-head { margin-bottom: 1.4rem; }
+.process { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; }
+.process li { border-top: 2px solid var(--line); padding-top: 0.9rem; }
+.process li:nth-child(4) { border-top-color: var(--accent); }
+.process-num { display: block; font-size: 0.72rem; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.5rem; }
+.process p { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--ink-2); }
+@media (max-width: 900px) { .process { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .process { grid-template-columns: 1fr; } }
+.lane-sub { margin-top: 0.7rem; color: var(--ink-2); }
+.lane-collab { margin-top: 2rem; font-size: 0.82rem; letter-spacing: 0.06em; }
+.lane-collab a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); }
+
+/* ============ HERO v3: balanced two-column ============
+   Portrait photo on the left. Text column stretches to the photo's height:
+   name pinned to the top edge, contact strip pinned to the bottom edge. */
+.hero {
+  grid-template-columns: 5fr 7fr;
+  align-items: stretch;
+  min-height: 0;
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+.hero-media { aspect-ratio: 4 / 5; }
+.hero-media img { object-position: 50% 35%; }
+.hero-text { display: flex; flex-direction: column; min-height: 100%; }
+.hero-text h1 { margin-bottom: 1.4rem; line-height: 0.95; }
+.hero-line1 {
+  font-family: "Space Grotesk", sans-serif; font-weight: 600;
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem); line-height: 1.2;
+  max-width: 24ch; margin-bottom: 1rem;
+}
+.hero-line2 { font-style: normal; max-width: 50ch; line-height: 1.65; }
+.hero-text .meta-strip { margin-top: auto; padding-top: 1.6rem; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-media { aspect-ratio: 4 / 3; }
+  .hero-text .meta-strip { margin-top: 1.6rem; }
+}
+
+/* NOW + RECENTLY side by side under the hero */
+.now-recent { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.now-recent .hero-now { margin-top: 0; }
+.now-recent .now-head { border-top: 0; padding-top: 0; margin-bottom: 0.9rem; }
+.now-recent .marker { margin-bottom: 0.9rem; }
+@media (max-width: 900px) { .now-recent { grid-template-columns: 1fr; } }
+.process-sec { padding-bottom: 0; }
+#recent { padding-top: clamp(2.5rem, 5vw, 4rem); }

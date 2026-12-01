@@ -10,11 +10,13 @@ window.CONTENT = {
   site: {
     title: "David Han",
     // The one interactive hero element. Options: "clock" | "counter" | "cursor"
-    heroElement: "clock",
+    heroElement: "none",
     // Formspree form ID for the travel-map suggestion form.
     // Create a free form at formspree.io, then paste the ID here (looks like "xabcdefg").
     // Leave "" and the form politely falls back to email.
     formspreeId: "",
+    // Free CARTO basemap key for the travel map (carto.com/basemaps/apikey). Leave "" to use keyless Esri tiles.
+    mapKey: "",
     email: "davidhan100@gmail.com",
     // One-page PDF résumé. Renders as RESUME ↗ in the hero meta strip and a
     // RESUME row in Connect. Replace the file, keep the filename, link stays stable.
@@ -29,12 +31,19 @@ window.CONTENT = {
   // ---- HERO -----------------------------------------------------
   hero: {
     name: "David Han.",
-    line1: "I turn user research into shipped product.",
-    line2: "At Chapter, 15 research sessions became a swipe-to-sort intake that cut a consultant's workflow from two hours to fifteen minutes. In production before my internship ended.",
+    line1: "I find the problem before I build the fix.",
+    line2: "I talk to people about their situation and keep asking until the unmet need shows up. I write it all down myself, then use AI to check my notes against the call recordings for anything I missed. That becomes a PRD, and the PRD becomes something I build with a team.",
     meta: {
       location: "NEW YORK / NEW JERSEY / BOSTON",
       school: "JUNIOR @ BABSON COLLEGE · CLASS OF 2028",
       focus: "OPEN TO SUMMER 2027 PM INTERNSHIPS",
+      // used only when heroElement is "ticker": rotates every few seconds. Keep each under ~40 characters.
+      ticker: [
+        "NOW: RECRUITING FOR SUMMER 2027 PM ROLES",
+        "NOW: LEARNING RESOLUME FOR PARTY VISUALS",
+        "NOW: BUILDING A MINI-MAP FOR XREAL GLASSES",
+        "NOW: LEARNING TO DJ ON A DDJ-400"
+      ],
       // used only when heroElement is "counter"
       counter: { value: 25000, prefix: "$", suffix: "+", label: "Y1 VENDING REV" }
     },
@@ -43,11 +52,11 @@ window.CONTENT = {
     // "UPDATED N DAYS AGO". Bump the date whenever you change an item.
     // Each item: { label, text, href } — href is optional; it adds the link + arrow.
     now: {
-      updated: "2026-09-10",
+      updated: "2026-11-30",
       items: [
         { label: "BUILDING", text: "This site, and the next tool for the Claude toolbox.", href: "project.html?p=tls-26" },
         { label: "SHIPPED", text: "Activities card sort at Chapter: 93 cards, 5 rounds, in production for 3 IEC practices.", href: "project.html?p=chp-26" },
-        { label: "HOSTING", text: "The Intersection of Art and Technology, an Adobe-sponsored event at Babson this November.", href: "project.html?p=cam-24" },
+        { label: "HOSTING", text: "The Intersection of Art and Technology, an Adobe-sponsored make-night at Babson's Foundry in early December.", href: "project.html?p=cam-24" },
         { label: "LOOKING FOR", text: "A summer 2027 product management internship.", href: "#connect" }
       ]
     },
@@ -55,14 +64,26 @@ window.CONTENT = {
     portrait:  { src: "assets/portrait-smiling.jpg", alt: "David, standing", ph: "PHOTO · YOU STANDING/SMILING · ~1200×1500" }
   },
 
+  // ---- HOW I WORK (strip under the hero) ---------------------------
+  process: {
+    title: "How I work",
+    steps: [
+      { step: "TALK", text: "I talk to people to learn about them and their situation." },
+      { step: "ASK", text: "I keep asking questions until the unmet need shows up." },
+      { step: "WRITE", text: "Every thought, assumption, user, and problem goes on the page, then into a PRD." },
+      { step: "CHECK", text: "After recorded calls, AI looks for what I missed. It checks my thinking. It doesn't do it for me." },
+      { step: "BUILD", text: "Once the plan is clear to everyone, I work with the team to build it." }
+    ]
+  },
+
   // ---- 00 RECENTLY -------------------------------------------------
   // The "most recently" strip above the project grid. Newest first.
   // Each item: { date, text, href (optional link), tag (optional chip, e.g. "NEW") }
   recent: [
-    { date: "JUL 2026", text: "Adobe Student Ambassador at Babson College.", href: "project.html?p=ugc-26", tag: "NEW" },
-    { date: "SUMMER 2026", text: "Product management intern at Chapter.", href: "project.html?p=chp-26" },
-    { date: "2026", text: "Paradigm Podcast: first episodes filmed and edited — now in post-production, with Instagram content on the way.", href: "project.html?p=pdm-26" },
-    { date: "SPRING 2026", text: "Delivered a modernization roadmap to Koko FitClub — Babson MCFE, team of five.", href: "project.html?p=koko-26" }
+    { date: "NOV 2026", text: "Case study: how I shipped a card sort game as a PM intern at Chapter.", href: "project.html?p=chp-26", tag: "NEW" },
+    { date: "JUL 2026", text: "Adobe Student Ambassador at Babson College.", href: "project.html?p=gfx-hs" },
+    { date: "2026", text: "Paradigm Podcast: first episodes filmed and edited, now in post-production, with Instagram content on the way.", href: "project.html?p=pdm-26" },
+    { date: "SPRING 2026", text: "Delivered a modernization roadmap to Koko FitClub. Babson MCFE, team of five.", href: "project.html?p=koko-26" }
   ],
 
   // ---- ORIGIN STORY (retired from the homepage) --------------------
@@ -77,56 +98,128 @@ window.CONTENT = {
   // img: drop a photo at that exact path (assets/projects/) and it fills the card.
   brands: [
     // -- shelf 1: active work, career priority first --
-    { code: "CHP-26", name: "Chapter", years: "2026–present", role: "Product management intern",
-      desc: "Chapter is an AI-native startup building the CRM for independent educational consultants, K-12 through college. I develop the student user interface and experience.",
-      status: "ACTIVE", cred: "My day job", img: "assets/projects/chapter.png" },
+    { code: "CHP-26", name: "Chapter", years: "Summer 2026", role: "Product management intern",
+      desc: "Case study: I took a two-hour consultant task, researched it, wrote the PRD, and shipped a swipeable card sort that does it in fifteen minutes.",
+      status: "SHIPPED", cred: "Case study", img: "assets/projects/chapter.png", lane: "product" },
     { code: "UGC-26", name: "UGC", years: "2026–present", role: "On camera and behind it",
       desc: "Cars, tech, and making things. First videos are in the edit right now.",
-      status: "UNDER CONSTRUCTION", cred: "@davidgeneratedcontent", img: "assets/projects/adobe.jfif" },
+      status: "UNDER CONSTRUCTION", cred: "@davidgeneratedcontent", img: "assets/projects/adobe.jfif", lane: "creative", hidden: true },
     { code: "PDM-26", name: "Paradigm Podcast", years: "2026–present", role: "By Bro & Co · I run production",
       desc: "Babson students interviewing entrepreneurs who broke the usual rules and became outliers. Made by Bro & Co, my friends and me. Cameras, sound, and the edit are on me.",
-      status: "ACTIVE", cred: "New, growing", img: "assets/bro-and-co/Screenshot 2026-07-01 193359.png" },
+      status: "ACTIVE", cred: "New, growing", img: "assets/bro-and-co/Screenshot 2026-07-01 193359.png", lane: "creative" },
     { code: "KOKO-26", name: "MCFE · Koko FitClub", years: "Spring 2026", role: "Student consultant",
       desc: "Babson's consulting field experience. Client work: 300+ member surveys turned into a modernization roadmap for a smart-gym company.",
-      status: "DELIVERED", cred: "Team of five", img: "assets/mcfe/2.jpg" },
+      status: "DELIVERED", cred: "Team of five", img: "assets/mcfe/2.jpg", lane: "product" },
     { code: "GFX-HS", name: "Graphic design", years: "High school–present", role: "Designer",
       desc: "Posters and creative projects I make on my own. In love with digital media since Photoshop, freshman year of high school.",
-      status: "ACTIVE", cred: "Adobe Student Ambassador", img: "assets/posters/Porheseedit.jpg" },
+      status: "ACTIVE", cred: "Adobe Student Ambassador", img: "assets/posters/Porheseedit.jpg", lane: "creative" },
     { code: "VID-23", name: "Car photography", years: "Ongoing", role: "Photographer",
       desc: "Car meets, car events, and the cars themselves. Shot, not stock.",
-      status: "ACTIVE", cred: "", img: "assets/cars/03 moon out.JPG" },
+      status: "ACTIVE", cred: "", img: "assets/cars/03 moon out.JPG", lane: "creative" },
     { code: "CAM-24", name: "Campus presence", years: "2024–present", role: "O.N.E. · Car Club · KSA · BAPSA",
       desc: "VP / co-president of marketing at O.N.E., president of marketing at Babson Car Club, KSA + BAPSA member. Posters, videos, events, retreats.",
-      status: "", cred: "", img: "assets/clubs/car-club/IMG_0241.jpeg" },
+      status: "", cred: "", img: "assets/clubs/car-club/IMG_0241.jpeg", lane: "creative" },
     { code: "TLS-26", name: "Tools built with Claude", years: "2026–present", role: "Builder · Claude as copilot",
       desc: "Small software I build with Claude when a problem annoys me enough. First one: a settings guide for my camera and gimbal rig. Live on this site, free to use.",
-      status: "ACTIVE", cred: "1 tool live", img: "assets/projects/tools-card.svg" },
-    { code: "CLB-19", name: "Climbing", years: "Pre-COVID–present", role: "Competed · Instructor",
-      desc: "On walls since middle school. Student turned instructor. Then wrote the gym a PRD.",
-      status: "ACTIVE", cred: "The PRD is parked, not dead", imgKey: "climbing", img: "assets/climbing/climb-1.jpg" },
+      status: "ACTIVE", cred: "1 tool live", img: "assets/projects/tools-card.svg", lane: "product" },
+    { code: "CLB-19", name: "Climbing gym scheduling", years: "2025", role: "Discovery intern, Reef Labs · Climber and instructor",
+      desc: "I taught at a climbing gym and watched managers build the weekly staff schedule by hand, four hours at a time. Wrote the PRD to fix it.",
+      status: "PARKED", cred: "Validated, not shipped yet", imgKey: "climbing", img: "assets/climbing/climb-1.jpg", lane: "product" },
     // -- shelf 2: finished work, newest first --
     { code: "BUC-24", name: "Babson Urban Collective", years: "2024–2025", role: "Co-founder · Co-creative director",
       desc: "Babson-heritage streetwear built through FME. 3 founders grew to a 12-person team. Look DAM Good.",
-      status: "ARCHIVED", cred: "$5,954 revenue · 36.8% margin", img: "assets/buc/gallery/BUC Report to community - 17.jpg" },
+      status: "ARCHIVED", cred: "$5,954 revenue · 36.8% margin", img: "assets/buc/gallery/BUC Report to community - 17.jpg", lane: "creative" },
     { code: "HV-22",  name: "Han Vending LLC", years: "2022–2024", role: "Founder",
       desc: "Vending business started sophomore year of high school. Ran everything: purchasing, stocking, maintenance, books, taxes.",
-      status: "SOLD", cred: "$25K+ first-year revenue · sold for $30K+", img: "assets/vending/IMG_8470 2.png" },
+      status: "SOLD", cred: "$25K+ first-year revenue · sold for $30K+", img: "assets/vending/IMG_8470 2.png", lane: "product" },
     { code: "FLR-HS", name: "Floral Streetwear", years: "High school", role: "Designer",
       desc: "Korean-inspired custom sneakers on the Air Jordan 1 high-top template. Designed and actually manufactured. The lineage that led to BUC.",
-      status: "ARCHIVED", cred: "", img: "assets/posters/DavidSneakerAdDRAFTfinal.png" }
+      status: "ARCHIVED", cred: "", img: "assets/posters/DavidSneakerAdDRAFTfinal.png", lane: "creative" }
   ],
+
+  // ---- PROJECT LANES (homepage sections) ----------------------------
+  // Each card above has lane: "product" or "creative". hidden: true keeps a card off the homepage.
+  lanes: {
+    product: { title: "Product work", sub: "Problems I researched, wrote up, and helped build." },
+    creative: { title: "Creative work", sub: "Things I designed, shot, edited, and made.",
+      collab: { text: "Open to brand collabs: cars, tech, and creative tools. Email me →", url: "mailto:davidhan100@gmail.com?subject=Collab" } }
+  },
 
   // ---- ARTICLE PAGES (project.html?p=<code>) --------------------------
   // Each card links to its own page. Body = array of paragraphs.
   // galleryKey pulls photos from that manifest folder; images = explicit list.
   articles: {
     "chp-26": {
-      title: "Chapter",
+      title: "Turning a two-hour intake into a fifteen-minute card sort",
       body: [
-        "My product management internship. Chapter is a B2B AI-native software startup building the CRM for independent educational consultants, K-12 through college — the tool that carries a family from first call to final placement.",
-        "At Chapter I'm developing the student user interface and experience — the side of the product students actually touch: how they get in, what they see, and how it feels to use.",
-        "It's also where I get to practice the job for real: specs, user flows, and shipping with an engineering team."
+        "I owned one piece of Chapter end to end: getting a student's activities out of their head and into their consultant's hands. I took it from the first research call to a card sort game running in production with real families.",
+        "Chapter builds the CRM for independent educational consultants, the private counselors families hire to guide a student through college applications."
       ],
+      glance: [
+        ["ROLE", "Product Management Intern"],
+        ["TIMELINE", "June to August 2026"],
+        ["TEAM", "Two founders, one engineer, me"],
+        ["I OWNED", "Student activities intake, problem to production"],
+        ["TOOLS", "FigJam, Linear, Claude, Notion"]
+      ],
+      metrics: ["2 HRS → 15 MIN", "15 RESEARCH SESSIONS", "11 PRD DRAFTS IN 8 DAYS", "93 CARDS · 5 ROUNDS", "2 FIXES IN < 48 HRS", "3 PRACTICES · 14 FAMILIES"],
+      sections: [
+        { label: "THE PROBLEM", title: "The activity list ate everyone's time",
+          body: [
+            "Before a consultant can plan anything, they need to know who the student is and what they've actually done. In a first meeting, that alone took about an hour, before the activity sheet even came up.",
+            "Filling out the activity sheet took about two hours per student. And a blank form asks a student to remember everything at once."
+          ] },
+        { label: "RESEARCH", title: "Fifteen conversations before one screen",
+          body: [
+            "I ran 15 recorded research sessions across 6 consultant practices, plus retrospective interviews with students who had already been accepted to college. I sat in on calls with the founders and took my own notes, even with AI transcribing.",
+            "The findings became four problem statements and an elicitation framework: a structured way to draw activities out of a student instead of waiting for them to volunteer it. That framework ended up structuring the product roadmap."
+            // TODO(David): add the four problem statements here, one line each, once they're cleared to share.
+          ] },
+        { label: "THE BET", title: "Agree on the number before building",
+          body: [
+            "Our design partner was a consultant ready to use this with her own clients. Before any code, she and I agreed on what success meant: cut the activity intake from 60 minutes to 30.",
+            "Then I wrote 11 PRD drafts in 8 days. Each one got checked against what consultants and students had actually told us."
+          ] },
+        { label: "THE BUILD", title: "Tinder for activities",
+          body: [
+            "Instead of a form, a card sort. Students see one activity at a time on their phone and swipe. 93 cards across 5 rounds, covering all 30 Common App activity types.",
+            "Saying yes to \"had a paid job\" is easier than coming up with it from a blank page. I also made a one-minute intro video on why the activities section matters, so students would take it seriously.",
+            "Try a stripped-down version below. Same idea, ten cards."
+          ],
+          demo: true },
+        { label: "HOW I USED AI", title: "AI checks my work. It doesn't do my thinking.",
+          body: [
+            "AI transcribed the calls. I still took my own notes in every one, and I wrote the PRD from my own synthesis. If AI writes the first draft, you end up defending its thinking instead of yours.",
+            "Then I pointed AI back at the raw transcripts and asked it to find every place my PRD contradicted what people actually said. It found several. I also used it to question my assumptions, draft non-leading interview questions, prototype once the PRD was solid, and talk through the moments I got stuck, to catch the thinking traps my manager had warned me about."
+          ] },
+        { label: "THE RESULT", title: "Shipped, then used",
+          body: [
+            "The card sort went to production before I left. Our design partner got through the flow in 15 minutes, half our target, and rolled it into her live client onboarding. Her team's mid-August onboarding ran on it.",
+            "When customers asked for changes, I turned two requests into production fixes, each shipped within 48 hours through an agentic development workflow in Linear. By mid-August, 3 consultant practices were onboarded and 14 families were invited."
+          ] },
+        { label: "WHAT I LEARNED", title: "Three things I'm taking to the next job",
+          bullets: [
+            ["Write the success metric down first.", "Agreeing on 60 to 30 before building is what made 15 minutes mean something."],
+            ["Your notes are the synthesis.", "Transcripts are a backup. The thinking happens when you write it yourself."],
+            ["Recognition beats recall.", "People can't list everything they've done, but they can say yes or no to one thing at a time."]
+          ] }
+      ],
+      demo: {
+        label: "MINI CARD SORT · DEMO",
+        cards: [
+          ["ATHLETICS", "Played on a team. JV, varsity, or club."],
+          ["WORK (PAID)", "Had a job. Retail, lifeguarding, tutoring, anything that paid."],
+          ["FAMILY RESPONSIBILITIES", "Watched siblings, translated for family, or helped run a family business."],
+          ["COMMUNITY SERVICE", "Volunteered somewhere, even once a month."],
+          ["ART", "Made art outside of class. Drawing, photo, design."],
+          ["MUSIC", "Played an instrument or sang in a group."],
+          ["COMPUTER / TECHNOLOGY", "Built a website, an app, or a game."],
+          ["RESEARCH", "Did research with a teacher, a lab, or a summer program."],
+          ["JOURNALISM / PUBLICATION", "Wrote for a school paper, a blog, or a newsletter."],
+          ["OTHER", "Started something of your own. A club, a business, a channel."]
+        ],
+        outro: "The real one runs 93 cards across 5 rounds and covers all 30 Common App activity types."
+      },
       actions: [
         { label: "WITHCHAPTER ↗", url: "https://withchapter.com/" }
       ]
@@ -137,7 +230,7 @@ window.CONTENT = {
         "// THE RESULT",
         "First-year revenue passed $25K, about five times the national average for a single-machine high school operation. Senior year I sold the business for $30K+. A business that runs without you is a business someone else can buy.",
         "// THE PROBLEM",
-        "The snack, candy, and drink offerings in vending machines were outdated and lacking — students had money and nothing they wanted to buy. I'd proven this demand before (origin story below). Business is just solving people's problems, and I had already found one.",
+        "The snack, candy, and drink offerings in vending machines were outdated and lacking. Students had money and nothing they wanted to buy. I'd proven this demand before (origin story below). Business is just solving people's problems, and I had already found one.",
         "// GOING LEGITIMATE",
         "Sophomore year of high school. Sourced machines on Facebook Marketplace, flew to Colorado to get trained on them, and pitched my school until they said yes.",
         "// THE NEGOTIATION",
@@ -205,9 +298,9 @@ window.CONTENT = {
       title: "MCFE · Koko FitClub",
       metrics: ["300+ MEMBER SURVEYS", "51% TECH-FAILURE RATE", "NPS 81 DESPITE IT", "$128/MO POSITIONING"],
       body: [
-        "The result first: a modernization roadmap, delivered to Koko FitClub in the final client presentation — hardware reliability first, then a rebuilt scheduling flow, then member-app recommendations. One semester, team of five. Babson's Management Consulting Field Experience, Spring 2026: real client, real deliverable.",
+        "The result first: a modernization roadmap, delivered to Koko FitClub in the final client presentation: hardware reliability first, then a rebuilt scheduling flow, then member-app recommendations. One semester, team of five. Babson's Management Consulting Field Experience, Spring 2026: real client, real deliverable.",
         "// THE PROBLEM",
-        "Koko sells a premium smart-gym experience — $128/mo positioning — on connected Smart Trainer hardware. Our job was to figure out why the member experience wasn't matching the price, and what to fix first.",
+        "Koko sells a premium smart-gym experience, with $128/mo positioning, on connected Smart Trainer hardware. Our job was to figure out why the member experience wasn't matching the price, and what to fix first.",
         "// THE USERS",
         "Members. We built and distributed the feedback surveys ourselves and analyzed 300+ responses, alongside operational and financial performance and competitive research.",
         "// WHAT THE DATA SAID",
@@ -228,10 +321,10 @@ window.CONTENT = {
       title: "Campus presence",
       body: [
         "Three clubs and an association carry my campus life: O.N.E., the Babson Car Club, KSA, and BAPSA.",
-        "O.N.E. is Origins of Necessary Equality. I've been VP and co-president of marketing — and my first semester, co-VP of finance: producing budgets for our club events, maintaining the financial records, and helping organize fundraising events. The marketing job is making events impossible to ignore: posters, Instagram Reels, and event videos. The main one I directed is a vertical tour of the ONE Tower living space, built for Reels.",
-        "Babson Car Club: president of marketing. We hold car meets and rallies — driving as a group to a scenic spot or a car museum, like the Porsche Museum trip above. We design hoodies and merch (I worked on the designs), usually sponsored by the school so we can give them out free; they run out fast every time. We run sim racing events on campus, where anyone can jump in the simulator and compete in time-attack races for the fastest lap on that day's track. And when there's a big race on — F1 or any other motorsport we're into — we hold watch parties. The Moonlight Meet poster in the gallery is mine.",
+        "O.N.E. is Origins of Necessary Equality. I've been VP and co-president of marketing. My first semester, I was also co-VP of finance: producing budgets for our club events, maintaining the financial records, and helping organize fundraising events. The marketing job is making events impossible to ignore: posters, Instagram Reels, and event videos. The main one I directed is a vertical tour of the ONE Tower living space, built for Reels.",
+        "Babson Car Club: president of marketing. We hold car meets and rallies, driving as a group to a scenic spot or a car museum, like the Porsche Museum trip above. We design hoodies and merch (I worked on the designs), usually sponsored by the school so we can give them out free; they run out fast every time. We run sim racing events on campus, where anyone can jump in the simulator and compete in time-attack races for the fastest lap on that day's track. And when there's a big race on, F1 or any other motorsport we're into, we hold watch parties. The Moonlight Meet poster in the gallery is mine.",
         "KSA: member. I don't speak Korean, but I love the Korean brothers and sisters I've become close to through it. The retreat photo says more than a title would.",
-        "BAPSA is the Babson Asian Pacific Student Association. They organize families — upperclassmen picking up underclassmen — and I'm really grateful for mine. They helped me get acquainted with college life and discover career pathways, which led me to where I am right now: product management.",
+        "BAPSA is the Babson Asian Pacific Student Association. They organize families, upperclassmen picking up underclassmen, and I'm really grateful for mine. They helped me get acquainted with college life and discover career pathways, which led me to where I am right now: product management.",
         "Most recent: Adobe Student Ambassador at Babson College. I'll be hosting an Adobe-sponsored event on campus next semester."
       ],
       galleryKeys: ["clubs", "campus-videos"],
@@ -248,7 +341,7 @@ window.CONTENT = {
       body: [
         "Climbing since middle school, before it was a COVID hobby. Competed through high school in the advanced bracket, then crossed the desk: student turned instructor. Mostly 5.11s and V4s these days, and top rope has my heart: the adrenaline, and the endurance race of a long route.",
         "// THE PRD THAT CAME OUT OF IT",
-        "Working at the gym, I kept seeing the same operational gap: the weekly staff schedule was built by hand, four hours at a time. As a discovery intern at Reef Labs — a Babson student-founded software development startup — I turned that pain point into a full product spec: a software fix for the gym's day-to-day operations.",
+        "Working at the gym, I kept seeing the same operational gap: the weekly staff schedule was built by hand, four hours at a time. As a discovery intern at Reef Labs, a Babson student-founded software development startup, I turned that pain point into a full product spec: a software fix for the gym's day-to-day operations.",
         "I brought it back to the gym's managers to develop it and gather feedback. They were interested. They were also busy opening new locations.",
         "Status: validated, parked. Climbing status: ongoing."
       ],
@@ -257,7 +350,7 @@ window.CONTENT = {
     "gfx-hs": {
       title: "Graphic design",
       body: [
-        "I just love graphic design. Ever since I learned Photoshop freshman year of high school, I've loved being able to express myself through digital media — and I love learning new ways to do it.",
+        "I just love graphic design. Ever since I learned Photoshop freshman year of high school, I've loved being able to express myself through digital media, and I love learning new ways to do it.",
         "These are posters and creative projects I make on my own: for the cars I shoot, for ideas that won't leave me alone, for the fun of it. Posters I've made for campus clubs and events live on the Campus presence page.",
         "And now: Adobe Student Ambassador at Babson College. I'm looking forward to hosting an Adobe-sponsored event on campus next semester."
       ],
@@ -291,7 +384,7 @@ window.CONTENT = {
         "The pitch: I'm a 20-year-old American-born Korean who loves cars, working on them, and learning how they work. I drive a 2017 WRX STI. Right now I'm editing a video where I install mufflers on it. If you're an aftermarket performance parts company, I want to collab.",
         "I also live in tech. Computers, AI, product. My day job is a product management internship at a B2B AI-native software startup building the future CRM for independent educational consultants.",
         "And I make things: 3D printing, digital media design and production, the Adobe suite. Software companies that help people bring ideas to life, I want to work with you too.",
-        "The first one's already in motion: Adobe Student Ambassador at Babson College — creating for Adobe's community.",
+        "The first one's already in motion: Adobe Student Ambassador at Babson College, creating for Adobe's community.",
         "@davidgeneratedcontent on Instagram. Coming soon, for real."
       ],
       link: { label: "@DAVIDGENERATEDCONTENT ↗", url: "https://www.instagram.com/davidgeneratedcontent" }
@@ -484,7 +577,8 @@ window.CONTENT = {
       { name: "Sony ZV-E10 II", line: "Small enough to always be in the bag. My go-to video camera." },
       { name: "Fujifilm X-T2", line: "The stills camera. The DSCF photos scattered across this site came out of it." },
       { name: "DJI RS4 Mini", line: "The reason the car footage doesn't shake." },
-      { name: "Xreal glasses", line: "A monitor that fits in a jacket pocket. Mostly used on planes." }
+      { name: "Xreal glasses", line: "A monitor that fits in a jacket pocket. Mostly used on planes." },
+      { name: "BitchBoy MIDI controller", line: "Runs the lights and visuals at our common room parties. Sliders for the DMX, buttons for the drops." }
     ],
     creators: [
       { name: "lifeofriza", platform: "YouTube", url: "https://www.youtube.com/@lifeofriza",
@@ -498,11 +592,12 @@ window.CONTENT = {
       { name: "GitHub", line: "Where this site lives. Learned it in one long night and now we're friends." },
       { name: "Otter.ai", line: "Records, transcribes, and summarizes anything I say, and it connects to Claude. Started before I'd heard of Granola. It hasn't let me down." },
       { name: "Adobe Creative Suite", line: "Photoshop, Illustrator, After Effects, Premiere Pro, Lightroom. Still learning all five, comfortable enough to ship." },
-      { name: "Spotify", line: "New music daily. I love getting inspiration from album covers — I'd love to design one someday. And I dig for underappreciated artists like it's a job." },
+      { name: "Spotify", line: "New music daily. I love getting inspiration from album covers, and I'd love to design one someday. And I dig for underappreciated artists like it's a job." },
       { name: "Alarmy", line: "I am a notoriously heavy sleeper and WILL sleep through the basic iPhone alarms. Alarmy gets me up every morning." },
       { name: "Opal + RoutineFlow", line: "The App Store discipline stack: screen time and routines. They keep me locked in and on task." },
       { name: "Velocidrone", line: "FPV drone simulator. Stick time is cheap and crashed quads aren't. The dream: chase-filming Formula Drift cars." },
-      { name: "TouchDesigner + lighting design tools", line: "I don't know these yet, but I want to learn them. I'm constantly fascinated and inspired by what people create with them." }
+      { name: "Resolume Arena", line: "Bought it on Black Friday to run visuals for our common room parties: projection mapping onto the ceiling, DMX lights, all off one MIDI board. Learning it one party at a time." },
+      { name: "TouchDesigner + Blender", line: "Where the visuals Resolume plays get made. Still early, but every reel I save to Notion turns into a new thing I want to build." }
     ],
     books: [
       { year: "", title: "Never Split the Difference · Chris Voss" },
@@ -514,7 +609,7 @@ window.CONTENT = {
   // ---- 10 CONNECT -----------------------------------------------------------
   connect: {
     line: "Reach out to collaborate.",
-    sub: "Rising junior at Babson College, PM intern at Chapter. Looking for my next product internship — Summer 2027. The receipts are in the pages above. The résumé below is one page. Brands: UGC and content collabs are open too. I love the process of bringing a vision to life.",
+    sub: "Junior at Babson College, looking for a summer 2027 product internship. The proof is in the pages above, and the résumé below is one page. Brands: UGC and content collabs are open too.",
     exploring: "Commercial drone services for real-estate development project management. Early idea, serious interest. If that's your industry, I want to talk to you.",
     podcastHandle: "@paradigmpodcast" // TODO: confirm handle
   }

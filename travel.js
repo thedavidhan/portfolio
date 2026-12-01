@@ -21,9 +21,16 @@
     return d;
   }
   function isVideoFile(p) { return /\.(mp4|webm)$/i.test(p); }
+  // Map tiles. CARTO now needs a free key (carto.com/basemaps/apikey) → paste it into
+  // content.js → site.mapKey. With no key, Esri's keyless gray canvas tiles are used instead.
+  var MAP_KEY = (window.CONTENT && window.CONTENT.site && window.CONTENT.site.mapKey) || "";
   function tileUrl(dark) {
-    return "https://{s}.basemaps.cartocdn.com/" + (dark ? "dark_all" : "light_all") + "/{z}/{x}/{y}{r}.png";
+    if (MAP_KEY) return "https://basemaps.cartocdn.com/rastertiles/" + (dark ? "dark_all" : "light_all") + "/{z}/{x}/{y}{r}.png?key=" + encodeURIComponent(MAP_KEY);
+    return "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/" + (dark ? "World_Dark_Gray_Base" : "World_Light_Gray_Base") + "/MapServer/tile/{z}/{y}/{x}";
   }
+  var TILE_ATTR = MAP_KEY
+    ? '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    : 'Tiles &copy; <a href="https://www.esri.com">Esri</a>, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
   /* ---------- theme ---------- */
   function applyTheme(t) {
@@ -76,7 +83,7 @@
     var isDark = document.documentElement.getAttribute("data-theme") === "dark";
     var map = L.map(mapDiv, { scrollWheelZoom: false, worldCopyJump: true });
     mapTiles = L.tileLayer(tileUrl(isDark), {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      attribution: TILE_ATTR,
       maxZoom: 12
     }).addTo(map);
 

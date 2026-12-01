@@ -125,9 +125,16 @@
   /* ---------- theme ---------- */
 
   var mapTiles = null;
+  // Map tiles. CARTO now needs a free key (carto.com/basemaps/apikey) → paste it into
+  // content.js → site.mapKey. With no key, Esri's keyless gray canvas tiles are used instead.
+  var MAP_KEY = (window.CONTENT && window.CONTENT.site && window.CONTENT.site.mapKey) || "";
   function tileUrl(dark) {
-    return "https://{s}.basemaps.cartocdn.com/" + (dark ? "dark_all" : "light_all") + "/{z}/{x}/{y}{r}.png";
+    if (MAP_KEY) return "https://basemaps.cartocdn.com/rastertiles/" + (dark ? "dark_all" : "light_all") + "/{z}/{x}/{y}{r}.png?key=" + encodeURIComponent(MAP_KEY);
+    return "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/" + (dark ? "World_Dark_Gray_Base" : "World_Light_Gray_Base") + "/MapServer/tile/{z}/{y}/{x}";
   }
+  var TILE_ATTR = MAP_KEY
+    ? '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    : 'Tiles &copy; <a href="https://www.esri.com">Esri</a>, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
   function applyTheme(t) {
     document.documentElement.setAttribute("data-theme", t);
@@ -205,6 +212,26 @@
       }
       tick();
       setInterval(tick, 1000);
+    } else if (mode === "ticker") {
+      // Rotating "now" ticker: types each line out, holds, moves to the next.
+      var lines = C.hero.meta.ticker || [];
+      live.classList.add("now-ticker");
+      if (!lines.length) {
+        live.remove();
+      } else if (reducedMotion) {
+        live.textContent = lines[0];
+      } else {
+        var li = 0;
+        function typeLine() {
+          var text = lines[li], i = 0;
+          (function next() {
+            live.textContent = text.slice(0, ++i);
+            if (i < text.length) setTimeout(next, 28);
+            else setTimeout(function () { li = (li + 1) % lines.length; typeLine(); }, 2800);
+          })();
+        }
+        typeLine();
+      }
     } else if (mode === "counter") {
       var c = C.hero.meta.counter;
       live.textContent = c.prefix + "0 " + c.label;
@@ -230,6 +257,7 @@
         });
       }
     }
+    if (["clock", "ticker", "counter", "cursor"].indexOf(mode) < 0) live.remove();
     if (mode !== "clock") {
       var f = document.getElementById("footer-clock");
       if (f) f.textContent = "EST. 2022, STILL BUILDING";
@@ -311,21 +339,34 @@
 
   /* ---------- 01 brands ---------- */
 
+  (function process() {
+    var list = document.getElementById("process");
+    if (!list || !C.process) return;
+    C.process.steps.forEach(function (s, i) {
+      var li = el("li", "rv");
+      li.appendChild(el("span", "process-num mono", String(i + 1).padStart(2, "0") + " · " + s.step));
+      li.appendChild(el("p", null, s.text));
+      list.appendChild(li);
+    });
+  })();
+
   (function brands() {
-    var grid = document.getElementById("brand-grid");
-
-    // Now / Earlier shelves: finished statuses drop below the divider.
-    // Self-maintaining — change a card's status and it moves shelves.
+    // Two lanes: product work and creative work (lane: in content.js).
+    // Inside each lane, finished statuses sort to the end.
     var FINISHED = { ARCHIVED: 1, SOLD: 1 };
-    var now = [], earlier = [];
-    C.brands.forEach(function (b) { (FINISHED[b.status] ? earlier : now).push(b); });
-
-    function shelf(label, count, later) {
-      var d = el("div", "grid-shelf rv" + (later ? " later" : ""));
-      d.appendChild(el("span", "shelf-label mono", label));
-      d.appendChild(el("span", "shelf-rule"));
-      d.appendChild(el("span", "shelf-count mono", (count < 10 ? "0" : "") + count));
-      grid.appendChild(d);
+    var grid;
+    var L = C.lanes || {};
+    ["product", "creative"].forEach(function (k) {
+      var t = document.getElementById("lane-" + k + "-title");
+      var s = document.getElementById("lane-" + k + "-sub");
+      if (t && L[k]) t.textContent = L[k].title;
+      if (s && L[k]) s.textContent = L[k].sub;
+    });
+    var col = document.getElementById("lane-collab");
+    if (col && L.creative && L.creative.collab) {
+      var ca = el("a", null, L.creative.collab.text);
+      ca.href = L.creative.collab.url;
+      col.appendChild(ca);
     }
 
     function renderCard(b) {
@@ -359,11 +400,13 @@
       grid.appendChild(card);
     }
 
-    var split = now.length && earlier.length; // both shelves exist → show dividers
-    if (split) shelf("// NOW", now.length, false);
-    now.forEach(renderCard);
-    if (split) shelf("// EARLIER", earlier.length, true);
-    earlier.forEach(renderCard);
+    ["product", "creative"].forEach(function (k) {
+      grid = document.getElementById(k + "-grid");
+      if (!grid) return;
+      var cards = C.brands.filter(function (b) { return !b.hidden && (b.lane || "creative") === k; });
+      cards.filter(function (b) { return !FINISHED[b.status]; }).forEach(renderCard);
+      cards.filter(function (b) { return FINISHED[b.status]; }).forEach(renderCard);
+    });
   })();
 
   /* ---------- 02 clothing ---------- */
@@ -747,7 +790,7 @@
     var isDark = document.documentElement.getAttribute("data-theme") === "dark";
     var map = L.map(mapDiv, { scrollWheelZoom: false, worldCopyJump: true });
     mapTiles = L.tileLayer(tileUrl(isDark), {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      attribution: TILE_ATTR,
       maxZoom: 12
     }).addTo(map);
 
