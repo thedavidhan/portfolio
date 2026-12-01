@@ -16,6 +16,9 @@ window.CONTENT = {
     // Leave "" and the form politely falls back to email.
     formspreeId: "",
     email: "davidhan100@gmail.com",
+    // One-page PDF résumé. Renders as RESUME ↗ in the hero meta strip and a
+    // RESUME row in Connect. Replace the file, keep the filename, link stays stable.
+    resume: "assets/resume/Han_David_Resume.pdf",
     socials: [
       { label: "YouTube", url: "https://www.youtube.com/@Hanzbest", display: "@hanzbest" },
       { label: "Instagram", url: "https://www.instagram.com/davidgeneratedcontent", display: "davidgeneratedcontent" },
@@ -26,16 +29,29 @@ window.CONTENT = {
   // ---- HERO -----------------------------------------------------
   hero: {
     name: "David Han.",
-    line1: "Product in training, creator by instinct.",
-    line2: "Both are the same job: figure out what people actually want, build it, and make them care.",
+    line1: "I turn user research into shipped product.",
+    line2: "At Chapter, 15 research sessions became a swipe-to-sort intake that cut a consultant's workflow from two hours to fifteen minutes. In production before my internship ended.",
     meta: {
       location: "NEW YORK / NEW JERSEY / BOSTON",
-      school: "STUDENT @ BABSON COLLEGE",
-      focus: "PM INTERN @ WITHCHAPTER",
+      school: "JUNIOR @ BABSON COLLEGE · CLASS OF 2028",
+      focus: "OPEN TO SUMMER 2027 PM INTERNSHIPS",
       // used only when heroElement is "counter"
       counter: { value: 25000, prefix: "$", suffix: "+", label: "Y1 VENDING REV" }
     },
-    heroImage: { src: "", alt: "David working under a car", ph: "PHOTO · HERO · drop into assets/hero/" },
+    // ---- // NOW block (sits between the intro lines and the meta strip) ----
+    // updated: date of the last edit to these items (YYYY-MM-DD) — renders as
+    // "UPDATED N DAYS AGO". Bump the date whenever you change an item.
+    // Each item: { label, text, href } — href is optional; it adds the link + arrow.
+    now: {
+      updated: "2026-09-10",
+      items: [
+        { label: "BUILDING", text: "This site, and the next tool for the Claude toolbox.", href: "project.html?p=tls-26" },
+        { label: "SHIPPED", text: "Activities card sort at Chapter: 93 cards, 5 rounds, in production for 3 IEC practices.", href: "project.html?p=chp-26" },
+        { label: "HOSTING", text: "The Intersection of Art and Technology, an Adobe-sponsored event at Babson this November.", href: "project.html?p=cam-24" },
+        { label: "LOOKING FOR", text: "A summer 2027 product management internship.", href: "#connect" }
+      ]
+    },
+    heroImage: { src: "", alt: "David in front of a car", ph: "PHOTO · HERO · drop into assets/hero/" },
     portrait:  { src: "assets/portrait-smiling.jpg", alt: "David, standing", ph: "PHOTO · YOU STANDING/SMILING · ~1200×1500" }
   },
 
@@ -118,12 +134,19 @@ window.CONTENT = {
     "hv-22": {
       title: "The vending machine business",
       body: [
-        "First, the origin story. In middle school I sold candy out of my backpack between classes. After school I'd go to the dollar store and reinvest the earnings into more candy for the next day. Buy for $1, sell for $2. Simple. The school admin made me stop, but by then a few teachers were requesting visits because their students kept bringing money for 'the candy guy.'",
-        "The demand didn't go anywhere, and neither did the itch. Years later I wanted to build something of my own, and it clicked: business is just solving people's problems, and I had already found one. The snack, candy, and drink offerings in vending machines were outdated and lacking.",
-        "Sophomore year of high school I went legitimate. Sourced machines on Facebook Marketplace, flew to Colorado to get trained on them, and pitched my school until they said yes.",
-        "The school wanted the standard revenue share. I surveyed 50+ students, built a three-scenario margin model in Excel, and negotiated the share 30% below policy.",
-        "Then I ran it, for two years. Purchasing, stocking, maintenance, bookkeeping, the K-1 at tax time. The goal from the start was a system that could run without me: routines, restock rules based on what actually sold, and records that didn't live in my head.",
-        "First-year revenue passed $25K, about five times the national average for a single-machine high school operation. Senior year I sold the business for $30K+."
+        "// THE RESULT",
+        "First-year revenue passed $25K, about five times the national average for a single-machine high school operation. Senior year I sold the business for $30K+. A business that runs without you is a business someone else can buy.",
+        "// THE PROBLEM",
+        "The snack, candy, and drink offerings in vending machines were outdated and lacking — students had money and nothing they wanted to buy. I'd proven this demand before (origin story below). Business is just solving people's problems, and I had already found one.",
+        "// GOING LEGITIMATE",
+        "Sophomore year of high school. Sourced machines on Facebook Marketplace, flew to Colorado to get trained on them, and pitched my school until they said yes.",
+        "// THE NEGOTIATION",
+        "The school wanted the standard revenue share. I surveyed 50+ students on what they'd actually buy, built a three-scenario margin model in Excel, and walked in with numbers instead of a wish. The share landed 30% below policy.",
+        "// RUNNING IT",
+        "Two years. Purchasing, stocking, maintenance, bookkeeping, the K-1 at tax time. The goal from the start was a system that could run without me: routines, restock rules based on what actually sold, and records that didn't live in my head.",
+        "// THE ORIGIN STORY",
+        "In middle school I sold candy out of my backpack between classes. After school I'd go to the dollar store and reinvest the earnings into more candy for the next day. Buy for $1, sell for $2. Simple. The school admin made me stop, but by then a few teachers were requesting visits because their students kept bringing money for 'the candy guy.'",
+        "The demand didn't go anywhere, and neither did the itch. Years later, Han Vending was me finally building the real version."
       ],
       youtubeId: "iJfiYkeGxVg",
       videoLine: "The video that got me into Babson, and the story of how the vending business started.",
@@ -180,10 +203,19 @@ window.CONTENT = {
     },
     "koko-26": {
       title: "MCFE · Koko FitClub",
+      metrics: ["300+ MEMBER SURVEYS", "51% TECH-FAILURE RATE", "NPS 81 DESPITE IT", "$128/MO POSITIONING"],
       body: [
-        "Babson's Management Consulting Field Experience, Spring 2026. Real client, real deliverable. Ours was Koko FitClub.",
-        "Five of us dug into the member experience, 300+ survey responses deep. The core finding: premium pricing sitting next to a 51% member tech-failure rate, with an NPS of 81 in spite of it. People loved the product. The machines kept letting them down.",
-        "We delivered a modernization roadmap: Smart Trainer hardware fixes, a rebuilt scheduling flow, and member app recommendations. Slides below."
+        "The result first: a modernization roadmap, delivered to Koko FitClub in the final client presentation — hardware reliability first, then a rebuilt scheduling flow, then member-app recommendations. One semester, team of five. Babson's Management Consulting Field Experience, Spring 2026: real client, real deliverable.",
+        "// THE PROBLEM",
+        "Koko sells a premium smart-gym experience — $128/mo positioning — on connected Smart Trainer hardware. Our job was to figure out why the member experience wasn't matching the price, and what to fix first.",
+        "// THE USERS",
+        "Members. We built and distributed the feedback surveys ourselves and analyzed 300+ responses, alongside operational and financial performance and competitive research.",
+        "// WHAT THE DATA SAID",
+        "A 51% member tech-failure rate sitting next to an NPS of 81. People loved the product. The machines kept letting them down. That contradiction became the spine of the engagement: this wasn't a marketing problem, it was a reliability problem priced like a premium one.",
+        "// SCOPING + TRADEOFFS",
+        "One semester, five students, a client that can't rebuild everything at once. So the roadmap is sequenced, not a wish list: fix the hardware members touch every visit before polishing anything else. A premium price can't survive machines that fail half the time.",
+        "// WHAT SHIPPED",
+        "The final client presentation: NFC/cloud-sync modernization for the Smart Trainer, standardized onboarding, the rebuilt scheduling flow, and expansion recommendations. Slides below."
       ],
       galleryKey: "mcfe"
     },
@@ -212,11 +244,12 @@ window.CONTENT = {
     },
     "clb-19": {
       title: "Climbing",
+      metrics: ["1 PRD WRITTEN", "VALIDATED WITH GYM MANAGERS", "PARKED, NOT DEAD"],
       body: [
-        "Climbing since middle school, before it was a COVID hobby. Competed through high school in the advanced bracket, then crossed the desk: student turned instructor.",
-        "The split is even between top rope and bouldering, but top rope has my heart: the adrenaline, and the endurance race of a long route. Mostly 5.11s and V4s these days.",
-        "Working at the gym, I kept seeing the same operational gaps. As a discovery intern at Reef Labs — a Babson student-founded software development startup — I identified the biggest one: the weekly staff schedule was built by hand, four hours at a time. I wrote the PRD to fix it.",
-        "The PRD that didn't ship (yet): a software fix for the gym's day-to-day operations. I met with the managers to develop it and gather feedback. They were interested. They were also busy opening new locations.",
+        "Climbing since middle school, before it was a COVID hobby. Competed through high school in the advanced bracket, then crossed the desk: student turned instructor. Mostly 5.11s and V4s these days, and top rope has my heart: the adrenaline, and the endurance race of a long route.",
+        "// THE PRD THAT CAME OUT OF IT",
+        "Working at the gym, I kept seeing the same operational gap: the weekly staff schedule was built by hand, four hours at a time. As a discovery intern at Reef Labs — a Babson student-founded software development startup — I turned that pain point into a full product spec: a software fix for the gym's day-to-day operations.",
+        "I brought it back to the gym's managers to develop it and gather feedback. They were interested. They were also busy opening new locations.",
         "Status: validated, parked. Climbing status: ongoing."
       ],
       galleryKey: "climbing"
@@ -481,7 +514,7 @@ window.CONTENT = {
   // ---- 10 CONNECT -----------------------------------------------------------
   connect: {
     line: "Reach out to collaborate.",
-    sub: "Rising junior at Babson College. I love the process of bringing a vision to life.",
+    sub: "Rising junior at Babson College, PM intern at Chapter. Looking for my next product internship — Summer 2027. The receipts are in the pages above. The résumé below is one page. Brands: UGC and content collabs are open too. I love the process of bringing a vision to life.",
     exploring: "Commercial drone services for real-estate development project management. Early idea, serious interest. If that's your industry, I want to talk to you.",
     podcastHandle: "@paradigmpodcast" // TODO: confirm handle
   }

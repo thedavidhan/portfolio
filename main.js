@@ -183,6 +183,13 @@
       strip.appendChild(la);
     }
 
+    // one-page PDF, path lives in content.js → site.resume
+    if (C.site.resume) {
+      var ra = el("a", "meta-link", "RESUME ↗");
+      ra.href = C.site.resume; ra.target = "_blank"; ra.rel = "noopener";
+      strip.appendChild(ra);
+    }
+
     var mode = C.site.heroElement;
 
     if (mode === "clock") {
@@ -227,6 +234,40 @@
       var f = document.getElementById("footer-clock");
       if (f) f.textContent = "EST. 2022, STILL BUILDING";
     }
+  })();
+
+  /* ---------- hero // NOW block ---------- */
+
+  (function heroNow() {
+    var wrap = document.getElementById("hero-now");
+    var data = C.hero.now;
+    if (!wrap || !data || !data.items || !data.items.length) return;
+
+    var head = el("div", "now-head mono");
+    var title = el("span", "now-title");
+    title.appendChild(el("span", "now-dot"));
+    title.appendChild(document.createTextNode("// NOW"));
+    head.appendChild(title);
+
+    if (data.updated) {
+      var days = Math.max(0, Math.floor((Date.now() - new Date(data.updated + "T00:00:00").getTime()) / 86400000));
+      var label = days === 0 ? "UPDATED TODAY" : days === 1 ? "UPDATED 1 DAY AGO" : "UPDATED " + days + " DAYS AGO";
+      head.appendChild(el("span", "now-updated", label));
+    }
+    wrap.appendChild(head);
+
+    var list = el("ul", "now-list");
+    data.items.forEach(function (it) {
+      var li = el("li", "now-item");
+      var row = el(it.href ? "a" : "div", "now-row");
+      if (it.href) row.href = it.href;
+      row.appendChild(el("span", "now-label mono", it.label));
+      row.appendChild(el("span", "now-text", it.text));
+      if (it.href) row.appendChild(el("span", "now-arrow mono", "→"));
+      li.appendChild(row);
+      list.appendChild(li);
+    });
+    wrap.appendChild(list);
   })();
 
   /* ---------- 00 origin story ---------- */
@@ -967,6 +1008,15 @@
     right.appendChild(copyBtn(C.site.email));
     mailRow.appendChild(right);
     links.appendChild(mailRow);
+
+    // résumé row, right under email — path lives in content.js → site.resume
+    if (C.site.resume) {
+      var rrow = el("a");
+      rrow.href = C.site.resume; rrow.target = "_blank"; rrow.rel = "noopener";
+      rrow.appendChild(el("span", null, "RESUME"));
+      rrow.appendChild(el("span", null, "PDF · ONE PAGE ↗"));
+      links.appendChild(rrow);
+    }
 
     C.site.socials.forEach(function (s) {
       var a = el("a", s.url ? null : "dead");

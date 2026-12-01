@@ -111,8 +111,16 @@
   }
 
   /* ---------- body ---------- */
+  // Paragraphs that start with "// " render as mono section kickers —
+  // same motif as the site markers. Everything else is a normal paragraph.
   var body = document.getElementById("a-body");
-  article.body.forEach(function (p) { body.appendChild(el("p", null, p)); });
+  article.body.forEach(function (p) {
+    if (typeof p === "string" && p.slice(0, 3) === "// ") {
+      body.appendChild(el("p", "marker mono article-kicker", p));
+      return;
+    }
+    body.appendChild(el("p", null, p));
+  });
 
   /* ---------- optional links / actions ---------- */
   var linkRow = document.getElementById("a-link");
